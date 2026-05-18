@@ -1,29 +1,760 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DV Vastgoedregie</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DV Vastgoedregie | Grip op vastgoed</title>
+  <meta name="description" content="DV Vastgoedregie helpt organisaties met technisch vastgoedbeheer, MJOP, contractmanagement en onderhoudsregie." />
 
-    <style>
-        body {
-            margin: 0;
-            background-color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        img {
-            max-width: 100%;
-            height: auto;
-        }
-    </style>
+  <style>
+    :root {
+      --blue: #0F2B46;
+      --blue-dark: #081B2E;
+      --light: #F4F6F8;
+      --text: #2B2B2B;
+      --white: #FFFFFF;
+      --line: #DDE3EA;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Open Sans", Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Montserrat", Arial, sans-serif;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(15, 43, 70, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      color: var(--white);
+      font-family: "Montserrat", Arial, sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      font-family: "Open Sans", Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.82;
+      letter-spacing: 0;
+    }
+
+    .menu {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .menu a {
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+    }
+
+    .menu a:hover {
+      opacity: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 24px;
+      border-radius: 4px;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      border: 2px solid var(--blue);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--blue);
+      border-color: var(--white);
+    }
+
+    .btn-light:hover {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .hero {
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      padding-top: 76px;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(8, 27, 46, 0.92) 0%, rgba(15, 43, 70, 0.82) 44%, rgba(15, 43, 70, 0.34) 100%),
+        url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 70px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,0.32);
+      color: rgba(255,255,255,0.88);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      margin-bottom: 22px;
+      max-width: 880px;
+    }
+
+    .hero p {
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      max-width: 650px;
+      margin-bottom: 34px;
+      color: rgba(255,255,255,0.88);
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      max-width: 760px;
+      font-size: 1.12rem;
+      color: #4D5964;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .problem-list,
+    .result-list,
+    .service-list,
+    .simple-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .problem-list li,
+    .simple-list li {
+      background: var(--white);
+      border-left: 4px solid var(--blue);
+      padding: 16px 18px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 43, 70, 0.06);
+    }
+
+    .note-box {
+      background: var(--blue);
+      color: var(--white);
+      padding: 34px;
+      border-radius: 6px;
+      box-shadow: 0 18px 45px rgba(15, 43, 70, 0.22);
+    }
+
+    .note-box h3 {
+      color: var(--white);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .solution {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .technical-panel {
+      min-height: 360px;
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(15, 43, 70, 0.12), rgba(15, 43, 70, 0.12)),
+        url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      box-shadow: 0 20px 48px rgba(15, 43, 70, 0.14);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 42px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 34px 28px;
+      min-height: 245px;
+      box-shadow: 0 14px 34px rgba(15, 43, 70, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 42px rgba(15, 43, 70, 0.12);
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--light);
+      border-radius: 6px;
+      font-size: 1.8rem;
+      margin-bottom: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .result {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .result h2 {
+      color: var(--white);
+    }
+
+    .result-list {
+      grid-template-columns: repeat(5, 1fr);
+      margin-top: 42px;
+    }
+
+    .result-list li {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 22px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .about-home {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .portrait-placeholder {
+      min-height: 430px;
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(8,27,46,0.10), rgba(8,27,46,0.10)),
+        url("https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80") center/cover no-repeat;
+      box-shadow: 0 18px 42px rgba(15, 43, 70, 0.13);
+    }
+
+    .cta {
+      background: var(--blue);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .cta h2 {
+      color: var(--white);
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      font-size: 1.15rem;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .page-header {
+      padding: 150px 0 80px;
+      background: var(--light);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      margin-bottom: 16px;
+    }
+
+    .service-sections {
+      display: grid;
+      gap: 24px;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 32px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 12px 30px rgba(15, 43, 70, 0.05);
+    }
+
+    .service-row h3 {
+      font-size: 1.55rem;
+    }
+
+    .service-list {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 0;
+    }
+
+    .service-list li {
+      padding-left: 22px;
+      position: relative;
+      font-weight: 600;
+    }
+
+    .service-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      position: absolute;
+      left: 0;
+      top: 12px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .about-page-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .info-block {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(15, 43, 70, 0.05);
+    }
+
+    .info-block h3 {
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 34px;
+    }
+
+    .contact-card h3 {
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .contact-card p {
+      margin-bottom: 12px;
+    }
+
+    form {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 34px;
+      box-shadow: 0 12px 30px rgba(15, 43, 70, 0.05);
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--blue);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 14px 15px;
+      margin-bottom: 18px;
+      font: inherit;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    footer {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,0.78);
+      padding: 34px 0;
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        min-height: 650px;
+      }
+
+      .problem-grid,
+      .solution,
+      .about-home,
+      .service-row,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards,
+      .result-list,
+      .about-page-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="logo">DV Vastgoedregie <span>Technisch vastgoedbeheer</span></a>
+      <nav class="menu" aria-label="Hoofdmenu">
+        <a href="#home">Home</a>
+        <a href="#diensten">Diensten</a>
+        <a href="#over-mij">Over mij</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <img src="logo.png" alt="DV Vastgoedregie">
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <span class="eyebrow">MJOP • Contracten • Regie</span>
+        <h1>Grip op vastgoed. Van MJOP naar uitvoering.</h1>
+        <p>Technisch vastgoedbeheer met focus op structuur, contracten en regie.</p>
+        <a class="btn btn-light" href="#contact">Neem contact op</a>
+      </div>
+    </section>
 
+    <section class="section-light">
+      <div class="container problem-grid">
+        <div>
+          <h2 class="section-title">Herkenbaar?</h2>
+          <p class="section-intro">Veel organisaties hebben plannen, rapportages en contracten, maar missen de vertaalslag naar duidelijke uitvoering.</p>
+          <ul class="problem-list">
+            <li>MJOP wordt niet gebruikt</li>
+            <li>Onderhoud is reactief</li>
+            <li>Contracten zijn onduidelijk</li>
+            <li>Geen centrale regie</li>
+          </ul>
+        </div>
+        <div class="note-box">
+          <h3>Dit leidt tot hogere kosten en minder grip.</h3>
+          <p>Hier herkennen opdrachtgevers hun probleem: er is technisch veel bekend, maar structuur, eigenaarschap en opvolging ontbreken vaak.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container solution">
+        <div class="technical-panel" aria-label="Technische installaties en gebouwbeheer"></div>
+        <div>
+          <h2 class="section-title">DV Vastgoedregie brengt structuur en overzicht</h2>
+          <p class="section-intro">Ik help organisaties met het opzetten, verbeteren en uitvoeren van vastgoedbeheer.</p>
+          <p style="margin-top: 22px; font-weight: 700; color: var(--blue);">Van MJOP en contractmanagement tot onderhoudsregie en uitvoering.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-light">
+      <div class="container">
+        <h2 class="section-title">Diensten</h2>
+        <p class="section-intro">Praktische ondersteuning voor vastgoedbeheer, onderhoud en technische regie.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">🔧</div>
+            <h3>MJOP &amp; Beheerplannen</h3>
+            <p>Realistisch, uitvoerbaar en afgestemd op de praktijk.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🤝</div>
+            <h3>Contractmanagement</h3>
+            <p>Duidelijke afspraken, betere prestaties en lagere kosten.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⚙️</div>
+            <h3>Regie &amp; uitvoering</h3>
+            <p>Van planning naar controle en resultaat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="result">
+      <div class="container">
+        <h2 class="section-title">Wat levert het op?</h2>
+        <ul class="result-list">
+          <li>✓ voorspelbare onderhoudskosten</li>
+          <li>✓ minder storingen</li>
+          <li>✓ betere samenwerking</li>
+          <li>✓ meer continuïteit</li>
+          <li>✓ meer grip op vastgoedbeheer</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="container about-home">
+        <div class="portrait-placeholder" aria-label="Professionele zakelijke setting"></div>
+        <div>
+          <h2 class="section-title">Over mij</h2>
+          <p class="section-intro">Ik ben Daniel Visscher, technisch en facilitair professional met ruim 20 jaar ervaring in vastgoedbeheer en onderhoud.</p>
+          <p style="margin-top: 18px;">Ik help organisaties grip te krijgen op hun vastgoed — van plan tot uitvoering.</p>
+          <a class="btn" href="#over-mij" style="margin-top: 28px;">Lees meer</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Snel inzicht in uw situatie?</h2>
+        <p>Start met een praktische quickscan vastgoed &amp; onderhoud.</p>
+        <a class="btn btn-light" href="#contact">Neem contact op</a>
+      </div>
+    </section>
+
+    <section id="diensten" class="page-header">
+      <div class="container">
+        <h2>Diensten</h2>
+        <p class="section-intro">Drie duidelijke pijlers voor professioneel vastgoedbeheer.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container service-sections">
+        <article class="service-row">
+          <h3>MJOP &amp; vastgoedbeheer</h3>
+          <ul class="service-list">
+            <li>MJOP analyse</li>
+            <li>beheerstructuur</li>
+            <li>onderhoudsplanning</li>
+            <li>budgettering</li>
+          </ul>
+        </article>
+
+        <article class="service-row">
+          <h3>Contractmanagement</h3>
+          <ul class="service-list">
+            <li>leveranciersbeheer</li>
+            <li>prestatieafspraken</li>
+            <li>aanbestedingen</li>
+            <li>contractoptimalisatie</li>
+          </ul>
+        </article>
+
+        <article class="service-row">
+          <h3>Regie &amp; uitvoering</h3>
+          <ul class="service-list">
+            <li>onderhoudscoördinatie</li>
+            <li>kwaliteitscontrole</li>
+            <li>storingsanalyse</li>
+            <li>uitvoeringsbegeleiding</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="over-mij" class="page-header">
+      <div class="container">
+        <h2>Over mij</h2>
+        <p class="section-intro">Persoonlijk, praktisch en technisch sterk.</p>
+      </div>
+    </section>
+
+    <section class="section-light">
+      <div class="container about-page-grid">
+        <article class="info-block">
+          <h3>Wie ben ik</h3>
+          <p>Ik ben Daniel Visscher, technisch en facilitair professional met ruim 20 jaar ervaring in vastgoedbeheer en onderhoud.</p>
+          <p style="margin-top: 12px;">Ik help organisaties grip te krijgen op hun vastgoed — van plan tot uitvoering.</p>
+        </article>
+
+        <article class="info-block">
+          <h3>Mijn ervaring</h3>
+          <p>MJOP opzetten, adviseren en implementeren.</p>
+          <p style="margin-top: 12px;">Ik help organisaties grip te krijgen op hun vastgoed — van plan tot uitvoering.</p>
+        </article>
+
+        <article class="info-block">
+          <h3>Mijn werkwijze</h3>
+          <p>Graag spar ik met mijn klanten over de mogelijkheden. Meteen een quickscan kan natuurlijk ook zodat er geen tijd verloren gaat.</p>
+          <p style="margin-top: 12px;">Bel of mail mij om de mogelijkheden te bekijken.</p>
+        </article>
+
+        <article class="info-block">
+          <h3>Waarom opdrachtgevers met mij werken</h3>
+          <ul class="simple-list">
+            <li>praktisch</li>
+            <li>technisch sterk</li>
+            <li>betrouwbaar</li>
+            <li>duidelijk</li>
+            <li>onafhankelijk</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="page-header">
+      <div class="container">
+        <h2>Contact opnemen</h2>
+        <p class="section-intro">Wilt u meer grip op vastgoedbeheer en onderhoud? Neem gerust contact op.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h3>DV Vastgoedregie</h3>
+          <p><strong>Daniel Visscher</strong></p>
+          <p>📞 <a href="tel:+31638582624">0638582624</a></p>
+          <p>📧 <a href="mailto:danielvisscher74@gmail.com">danielvisscher74@gmail.com</a></p>
+          <p>LinkedIn: <a href="https://www.linkedin.com/in/daniel-visscher-0220434" target="_blank" rel="noopener">daniel-visscher-0220434</a></p>
+        </div>
+
+        <form action="mailto:danielvisscher74@gmail.com" method="post" enctype="text/plain">
+          <label for="naam">Naam</label>
+          <input id="naam" name="Naam" type="text" placeholder="Uw naam" required>
+
+          <label for="organisatie">Organisatie</label>
+          <input id="organisatie" name="Organisatie" type="text" placeholder="Uw organisatie">
+
+          <label for="email">E-mail</label>
+          <input id="email" name="E-mail" type="email" placeholder="uw@email.nl" required>
+
+          <label for="bericht">Bericht</label>
+          <textarea id="bericht" name="Bericht" placeholder="Waar kan ik u mee helpen?" required></textarea>
+
+          <button class="btn" type="submit">Verstuur bericht</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2025 DV Vastgoedregie</p>
+      <p>Grip op vastgoed. Van MJOP naar uitvoering.</p>
+    </div>
+  </footer>
 </body>
 </html>
